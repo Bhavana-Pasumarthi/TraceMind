@@ -51,6 +51,18 @@ including later in agent/tool code.
   — the FACT vs. EVIDENCE distinction is a database constraint, not
   just a convention in prompt text.
 
+## Database URL scheme
+
+`DATABASE_URL` uses `postgresql+psycopg://` (not the bare `postgresql://`
+shown in the original Phase 1 defaults) — `requirements.txt` installs
+`psycopg[binary]` (psycopg3), and SQLAlchemy needs the driver named
+explicitly in the URL to pick it over psycopg2 or any other installed
+driver. This applies everywhere a DB URL is set: `app/config.py`'s
+default, `.env.example`, and anything derived from `DATABASE_URL` (e.g.
+`docker-compose.yml`, which just passes the env var through). Keep this
+scheme in any future phase that touches connection strings (simulator
+scripts, evaluation harness, etc.).
+
 ## Migrations
 
 Alembic is configured in `backend/alembic.ini` / `backend/migrations/`.
@@ -66,10 +78,13 @@ Phase 3 starts, run it for real:
 
 ```bash
 docker compose up -d db
-cd backend
-alembic upgrade head
-pytest tests/test_migrations.py -v   # applies + verifies against the real DB
+docker compose run --rm backend alembic upgrade head
+docker compose run --rm backend pytest tests/test_migrations.py -q
 ```
+
+The backend container already has Alembic and the test dependencies
+installed, so these checks run on the same Compose network without a
+separate host Python setup.
 
 From Phase 3 onward, prefer `alembic revision --autogenerate -m "..."`
 for any further schema changes — 0001 is the one exception, not the

@@ -1,27 +1,50 @@
-# Limitations
+﻿# Limitations
 
-Updated at the end of every phase. Nothing here is claimed unless it's
-actually true of the current code.
+This document records verified limitations of the current implementation.
+It should be updated as the project progresses.
 
-## As of Phase 2
+## Current implementation status
 
-- **Not verified against a live database.** This development environment
-  has no network access, so the Alembic migration and all model
-  relationships were written carefully and checked for internal
-  consistency (`pytest tests/test_models.py` — passes without a DB) and
-  syntax-compiled, but `alembic upgrade head` has not actually been run
-  against Postgres, and `pytest tests/test_migrations.py` (which does
-  that) has not been executed. **Run both before trusting this schema.**
-- The initial migration (`0001_initial_schema.py`) was hand-written to
-  mirror the models rather than produced by `alembic revision
-  --autogenerate`, for the same network-access reason above. There is
-  some risk of a small mismatch between the migration and the ORM
-  models that autogenerate would have caught automatically — the
-  `test_migration_creates_all_tables` test checks for this once you can
-  run it, but do run it before Phase 3.
-- No data exists yet. No simulator. No agents. No LLM integration.
-- pgvector columns exist (`historical_incidents.embedding`,
-  `runbooks.embedding`) but nothing is embedded — that's Phase 8.
-- Frontend is still a placeholder page, not a dashboard.
-- No authentication — the `users` table exists only for remediation
-  approval attribution later; there's no login flow.
+- **Simulator tests verified locally.** The command
+  `py -m pytest simulator/tests -q` completed successfully on Python
+  3.13.7 with 7 passing tests in 16.21 seconds. Reusing in-process
+  clients removed the per-request setup delay.
+- **Simulator Docker path verified.** All four services built and
+  started with Docker 29.7.2 / Compose 5.3.1; all health routes passed,
+  and a test order completed through the full request chain.
+- **Live database migration still unverified.** The existing local
+  Postgres volume was initialized with credentials different from the
+  example file. A separate fresh-volume check then hit a Docker Engine
+  API error while inspecting the pgvector image. Existing database data
+  was preserved; rerun the migration check after Docker Desktop is
+  responsive and the project's local credentials are loaded.
+- **In-memory telemetry only.** The simulator emits structured logs,
+  spans, and events during execution. These are not yet persisted to
+  PostgreSQL.
+- **No backend integration yet.** The simulator is currently exercised
+  independently through in-process ASGI requests. Its telemetry is not
+  yet connected to the TraceMind backend or database.
+- **Simulated database pool.** The payment service uses an
+  `asyncio.Semaphore` to model connection-pool limits. It does not use
+  a real PostgreSQL connection pool.
+- **Known concurrency simplification.** The use of
+  `asyncio.wait_for()` around `Semaphore.acquire()` has a rare,
+  documented CPython edge case in which a permit may be acquired as
+  the timeout fires and not be released. This is acceptable for the
+  current simulator but should not be treated as production pool logic.
+- **Failure scenarios implemented.** The simulator includes normal
+  operation, authentication configuration failure, database pool
+  exhaustion, and payment latency scenarios. These are covered by
+  the current test suite.
+- **Agentic investigation not implemented yet.** There is no
+  LangGraph-based investigation workflow or LLM integration yet.
+- **Dashboard incomplete.** The full React incident investigation
+  dashboard has not been implemented.
+
+## Next validation goals
+
+- Connect simulator telemetry to the backend and PostgreSQL.
+- Apply and verify the schema migration using the existing local database credentials.
+- Persist and query logs, metrics, and traces.
+- Build evidence-based root-cause analysis.
+- Add agentic investigation, remediation validation, and the full UI.
