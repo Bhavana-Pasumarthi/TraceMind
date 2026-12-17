@@ -16,7 +16,7 @@ from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import RiskLevel
+from app.models.enums import RiskLevel, enum_values
 
 
 class Remediation(Base):
@@ -27,7 +27,9 @@ class Remediation(Base):
     hypothesis_id: Mapped[int] = mapped_column(ForeignKey("hypotheses.id"))
     action_type: Mapped[str] = mapped_column(String(100))  # e.g. "increase_db_pool_size"
     rationale: Mapped[str] = mapped_column(Text)
-    risk_level: Mapped[RiskLevel] = mapped_column(Enum(RiskLevel, name="remediation_risk_level"))
+    risk_level: Mapped[RiskLevel] = mapped_column(
+        Enum(RiskLevel, name="remediation_risk_level", values_callable=enum_values)
+    )
     rollback_plan: Mapped[str] = mapped_column(Text)
     requires_approval: Mapped[bool] = mapped_column(Boolean, default=True)
     approved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)

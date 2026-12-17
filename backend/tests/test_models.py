@@ -10,6 +10,7 @@ reachable (see its module docstring).
 """
 
 from app.models import Base
+from sqlalchemy import Enum as SQLAlchemyEnum
 
 EXPECTED_TABLES = {
     "services",
@@ -65,3 +66,10 @@ def test_historical_incident_and_runbook_have_embedding_columns():
     for table_name in ("historical_incidents", "runbooks"):
         table = Base.metadata.tables[table_name]
         assert "embedding" in table.columns
+
+
+def test_orm_enum_values_match_migration_values():
+    for table in Base.metadata.tables.values():
+        for column in table.columns:
+            if isinstance(column.type, SQLAlchemyEnum) and column.type.enum_class:
+                assert column.type.enums == [member.value for member in column.type.enum_class]

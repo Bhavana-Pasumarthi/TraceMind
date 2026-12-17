@@ -14,7 +14,7 @@ from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import ValidationStatus
+from app.models.enums import ValidationStatus, enum_values
 
 
 class ValidationRun(Base):
@@ -23,7 +23,8 @@ class ValidationRun(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     remediation_id: Mapped[int] = mapped_column(ForeignKey("remediations.id"))
     status: Mapped[ValidationStatus] = mapped_column(
-        Enum(ValidationStatus, name="validation_status"), default=ValidationStatus.NOT_VALIDATED
+        Enum(ValidationStatus, name="validation_status", values_callable=enum_values),
+        default=ValidationStatus.NOT_VALIDATED,
     )
     tests_run_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     results_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)

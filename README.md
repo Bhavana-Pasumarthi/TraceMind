@@ -11,10 +11,9 @@ This is a portfolio project, built in phases, with a working deterministic
 system underneath the AI layer — if you removed the LLM, the operational
 data, dashboard, and evidence would still exist and be queryable.
 
-**Status: Phase 3 of 15 — simulated application.** The four-service
-request chain and simulator tests run locally and in Docker Compose.
-Telemetry persistence, incident investigation, agents, and LLM calls are
-later phases. See `docs/limitations.md` for current verification status.
+**Status: Phase 4 integration in progress.** The four-service simulator
+can write incidents and structured logs, metrics, and traces into the
+backend database. See `docs/limitations.md` for verification status.
 
 ## Why this exists
 
@@ -69,8 +68,8 @@ docker compose run --rm backend pytest tests/test_migrations.py -q
 This creates all 15 tables (services, logs, metrics, traces,
 deployments, code_changes, historical_incidents, runbooks, incidents,
 evidence, investigations, hypotheses, remediations, validation_runs)
-and enables the pgvector extension. The live migration check is still
-pending; see `docs/limitations.md` for the current database blocker.
+and enables the pgvector extension. The migration has been applied and
+verified against the existing local volume; backend database tests pass.
 
 ## Simulated application (Phase 3)
 
@@ -87,8 +86,17 @@ It runs the seven in-process checks, starts the four simulator services,
 waits up to 60 seconds for health responses, and sends one end-to-end
 test order. It reuses already healthy services.
 
-They're not called by the backend or agents — Phase 4/5 will run load
-generators against them and write the results into Postgres.
+The deterministic generator can run in the backend container and persist
+one scenario's evidence in a transaction:
+
+```bash
+docker compose run --rm backend python scripts/generate_incidents.py \
+  --scenario db_pool_exhaustion --seed 42
+```
+
+Use `--scenario normal --no-incident` to persist healthy traffic without
+creating an incident label. The simulator's CPU and memory values are
+workload-derived estimates, not host measurements.
 
 ## Running tests
 

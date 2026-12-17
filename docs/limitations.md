@@ -12,18 +12,11 @@ It should be updated as the project progresses.
 - **Simulator Docker path verified.** All four services built and
   started with Docker 29.7.2 / Compose 5.3.1; all health routes passed,
   and a test order completed through the full request chain.
-- **Live database migration still unverified.** The existing local
-  Postgres volume was initialized with credentials different from the
-  example file. A separate fresh-volume check then hit a Docker Engine
-  API error while inspecting the pgvector image. Existing database data
-  was preserved; rerun the migration check after Docker Desktop is
-  responsive and the project's local credentials are loaded.
-- **In-memory telemetry only.** The simulator emits structured logs,
-  spans, and events during execution. These are not yet persisted to
-  PostgreSQL.
-- **No backend integration yet.** The simulator is currently exercised
-  independently through in-process ASGI requests. Its telemetry is not
-  yet connected to the TraceMind backend or database.
+- **Database and simulator persistence verified locally.** The existing
+  volume accepted the Alembic migration; backend tests passed 10/10; one
+  pool-exhaustion run wrote 1 incident, 130 logs, 96 traces, and 4 metric
+  samples. Metrics are estimates derived from scenario knobs and captured
+  request data, not host-level telemetry.
 - **Simulated database pool.** The payment service uses an
   `asyncio.Semaphore` to model connection-pool limits. It does not use
   a real PostgreSQL connection pool.
@@ -43,8 +36,6 @@ It should be updated as the project progresses.
 
 ## Next validation goals
 
-- Connect simulator telemetry to the backend and PostgreSQL.
-- Apply and verify the schema migration using the existing local database credentials.
-- Persist and query logs, metrics, and traces.
-- Build evidence-based root-cause analysis.
+- Build evidence retrieval and deterministic root-cause analysis over
+  persisted incidents, logs, metrics, and traces.
 - Add agentic investigation, remediation validation, and the full UI.

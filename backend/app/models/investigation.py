@@ -13,7 +13,7 @@ from sqlalchemy import JSON, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import InvestigationStatus
+from app.models.enums import InvestigationStatus, enum_values
 
 
 class Investigation(Base):
@@ -24,7 +24,7 @@ class Investigation(Base):
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     status: Mapped[InvestigationStatus] = mapped_column(
-        Enum(InvestigationStatus, name="investigation_status"),
+        Enum(InvestigationStatus, name="investigation_status", values_callable=enum_values),
         default=InvestigationStatus.PENDING,
     )
     plan_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
