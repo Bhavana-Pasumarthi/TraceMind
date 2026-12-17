@@ -16,7 +16,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import Severity
+from app.models.enums import Severity, enum_values
 
 EMBEDDING_DIM = 1536
 
@@ -26,7 +26,9 @@ class HistoricalIncident(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(300))
-    severity: Mapped[Severity] = mapped_column(Enum(Severity, name="historical_incident_severity"))
+    severity: Mapped[Severity] = mapped_column(
+        Enum(Severity, name="historical_incident_severity", values_callable=enum_values)
+    )
     service_id: Mapped[int] = mapped_column(ForeignKey("services.id"))
     environment: Mapped[str] = mapped_column(String(50), default="production")
     symptoms: Mapped[str] = mapped_column(Text)

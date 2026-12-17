@@ -19,7 +19,7 @@ from sqlalchemy import JSON, DateTime, Enum, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import EvidenceCategory
+from app.models.enums import EvidenceCategory, enum_values
 
 
 class Evidence(Base):
@@ -34,7 +34,7 @@ class Evidence(Base):
     source_ref_id: Mapped[int] = mapped_column()  # PK of the row in its source table
     label: Mapped[str] = mapped_column(String(300))
     category: Mapped[EvidenceCategory] = mapped_column(
-        Enum(EvidenceCategory, name="evidence_category")
+        Enum(EvidenceCategory, name="evidence_category", values_callable=enum_values)
     )
     payload_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

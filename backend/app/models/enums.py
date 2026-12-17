@@ -9,6 +9,11 @@ across logs, incidents, evidence, etc. — and so agent/tool code (Phase
 import enum
 
 
+def enum_values(enum_class):
+    """Persist declared enum values, which match the PostgreSQL migrations."""
+    return [member.value for member in enum_class]
+
+
 class LogLevel(str, enum.Enum):
     DEBUG = "DEBUG"
     INFO = "INFO"

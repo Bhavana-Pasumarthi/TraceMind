@@ -11,6 +11,7 @@ from sqlalchemy import Enum, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
+from app.models.enums import enum_values
 import enum
 
 
@@ -32,7 +33,9 @@ class CodeChange(Base):
         ForeignKey("deployments.id"), nullable=True
     )
     changed_file: Mapped[str] = mapped_column(String(500))
-    change_type: Mapped[ChangeType] = mapped_column(Enum(ChangeType, name="change_type"))
+    change_type: Mapped[ChangeType] = mapped_column(
+        Enum(ChangeType, name="change_type", values_callable=enum_values)
+    )
     change_summary: Mapped[str] = mapped_column(String(1000))
 
     service: Mapped["Service"] = relationship(back_populates="code_changes")  # noqa: F821

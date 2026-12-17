@@ -14,7 +14,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import IncidentStatus, Severity
+from app.models.enums import IncidentStatus, Severity, enum_values
 
 
 class Incident(Base):
@@ -22,11 +22,14 @@ class Incident(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(300))
-    severity: Mapped[Severity] = mapped_column(Enum(Severity, name="incident_severity"))
+    severity: Mapped[Severity] = mapped_column(
+        Enum(Severity, name="incident_severity", values_callable=enum_values)
+    )
     service_id: Mapped[int] = mapped_column(ForeignKey("services.id"))
     environment: Mapped[str] = mapped_column(String(50), default="production")
     status: Mapped[IncidentStatus] = mapped_column(
-        Enum(IncidentStatus, name="incident_status"), default=IncidentStatus.OPEN
+        Enum(IncidentStatus, name="incident_status", values_callable=enum_values),
+        default=IncidentStatus.OPEN,
     )
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
