@@ -19,6 +19,8 @@ class Runbook(Base):
     title: Mapped[str] = mapped_column(String(300))
     content_md: Mapped[str] = mapped_column(Text)
     service_id: Mapped[int | None] = mapped_column(ForeignKey("services.id"), nullable=True)
+    # Remediation action this document is about (explicit tag, never inferred from text).
+    failure_class: Mapped[str | None] = mapped_column(String(100), nullable=True)
     embedding: Mapped[list[float] | None] = mapped_column(
         Vector(EMBEDDING_DIM), nullable=True
     )

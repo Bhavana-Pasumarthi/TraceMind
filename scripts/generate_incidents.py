@@ -1,32 +1,34 @@
-"""
-Deterministic incident generator — STUB (Phase 5).
-
-Once implemented, running:
-
-    python scripts/generate_incidents.py --scenario db_pool_exhaustion --seed 42
-
-will deterministically generate normal + injected-failure operational data
-(logs, metrics, traces, deployments) and write it into Postgres, plus create
-the corresponding `incidents` row. The same seed + scenario must always
-produce identical data (required for reproducible demos and evaluation).
-
-Not implemented yet — Phases 1-4 (schema, simulated services, generators)
-must land first.
-"""
+"""Generate one deterministic simulator scenario and persist its evidence."""
 
 import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+# ``python scripts/generate_incidents.py`` puts scripts/ first on sys.path.
+# Add the repository root so ``app`` and the mounted simulator package resolve
+# the same way in Docker Compose and when run from a checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.services.simulator_ingest import persist_run
+from simulator.failure_scenarios.definitions import SCENARIOS
+from simulator.generators.harness import run_scenario
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="TraceMind incident generator (stub)")
-    parser.add_argument("--scenario", default="none", help="Failure scenario ID, or 'none' for normal data only")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenario", choices=sorted(SCENARIOS), default="db_pool_exhaustion")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--no-incident", action="store_true",
+        help="persist telemetry without creating the labeled incident row",
+    )
     args = parser.parse_args()
 
-    raise NotImplementedError(
-        f"generate_incidents.py is a Phase 5 stub. "
-        f"Requested scenario={args.scenario!r} seed={args.seed} — not yet implemented."
-    )
+    result = asyncio.run(run_scenario(args.scenario, seed=args.seed))
+    persisted = persist_run(result, seed=args.seed, create_incident=not args.no_incident)
+    print(json.dumps(persisted, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

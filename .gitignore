@@ -6,6 +6,7 @@ __pycache__/
 venv/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
@@ -19,6 +20,8 @@ npm-debug.log*
 .env
 .env.local
 *.pem
+.env.*
+!.env.example
 
 # Docker
 docker-compose.override.yml

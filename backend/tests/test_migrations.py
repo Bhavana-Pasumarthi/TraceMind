@@ -12,9 +12,8 @@ Run for real with:
 """
 
 import pytest
-from sqlalchemy import create_engine, inspect, text
-
 from app.config import get_settings
+from sqlalchemy import create_engine, inspect, text
 
 settings = get_settings()
 

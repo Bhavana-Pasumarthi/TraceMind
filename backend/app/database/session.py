@@ -1,7 +1,7 @@
 """
 SQLAlchemy engine + session factory.
 
-Phase 2 will add the ORM models and Alembic migrations that use this.
+ORM models, migrations, and service code share this session configuration.
 For now this just establishes the connection plumbing so the health
 check can prove the backend can actually reach Postgres.
 """

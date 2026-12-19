@@ -26,8 +26,8 @@ class Deployment(Base):
     commit_id: Mapped[str] = mapped_column(String(100))
     change_summary: Mapped[str] = mapped_column(String(1000))
 
-    service: Mapped["Service"] = relationship(back_populates="deployments")  # noqa: F821
-    code_changes: Mapped[list["CodeChange"]] = relationship(  # noqa: F821
+    service: Mapped["Service"] = relationship(back_populates="deployments")
+    code_changes: Mapped[list["CodeChange"]] = relationship(
         back_populates="deployment"
     )
 

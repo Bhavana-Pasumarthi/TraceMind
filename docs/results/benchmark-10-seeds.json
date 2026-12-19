@@ -1,0 +1,677 @@
+{
+  "controls": [
+    {
+      "false_positive": false,
+      "incident_id": 1,
+      "remediations_proposed": 0,
+      "seed": 9001
+    },
+    {
+      "false_positive": false,
+      "incident_id": 2,
+      "remediations_proposed": 0,
+      "seed": 9002
+    },
+    {
+      "false_positive": false,
+      "incident_id": 3,
+      "remediations_proposed": 0,
+      "seed": 9003
+    },
+    {
+      "false_positive": false,
+      "incident_id": 4,
+      "remediations_proposed": 0,
+      "seed": 9004
+    },
+    {
+      "false_positive": false,
+      "incident_id": 5,
+      "remediations_proposed": 0,
+      "seed": 9005
+    },
+    {
+      "false_positive": false,
+      "incident_id": 6,
+      "remediations_proposed": 0,
+      "seed": 9006
+    },
+    {
+      "false_positive": false,
+      "incident_id": 7,
+      "remediations_proposed": 0,
+      "seed": 9007
+    },
+    {
+      "false_positive": false,
+      "incident_id": 8,
+      "remediations_proposed": 0,
+      "seed": 9008
+    },
+    {
+      "false_positive": false,
+      "incident_id": 9,
+      "remediations_proposed": 0,
+      "seed": 9009
+    },
+    {
+      "false_positive": false,
+      "incident_id": 10,
+      "remediations_proposed": 0,
+      "seed": 9010
+    }
+  ],
+  "results": [
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 11,
+      "investigation_id": 11,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9001,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 12,
+      "investigation_id": 12,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9002,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 13,
+      "investigation_id": 13,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9003,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 14,
+      "investigation_id": 14,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9004,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 15,
+      "investigation_id": 15,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9005,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 16,
+      "investigation_id": 16,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9006,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 17,
+      "investigation_id": 17,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9007,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 18,
+      "investigation_id": 18,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9008,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 19,
+      "investigation_id": 19,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9009,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "restore_auth_config",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 12,
+      "expected_action": "restore_auth_config",
+      "grounded_hypotheses": 1,
+      "incident_id": 20,
+      "investigation_id": 20,
+      "predicted_action": "restore_auth_config",
+      "scenario": "auth_config_failure",
+      "seed": 9010,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 21,
+      "investigation_id": 21,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9001,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 22,
+      "investigation_id": 22,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9002,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 23,
+      "investigation_id": 23,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9003,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 24,
+      "investigation_id": 24,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9004,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 25,
+      "investigation_id": 25,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9005,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 26,
+      "investigation_id": 26,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9006,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 27,
+      "investigation_id": 27,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9007,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 28,
+      "investigation_id": 28,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9008,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 29,
+      "investigation_id": 29,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9009,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": "increase_db_pool_size",
+      "baseline_noisiest_service_correct": true,
+      "evidence_count": 10,
+      "expected_action": "increase_db_pool_size",
+      "grounded_hypotheses": 1,
+      "incident_id": 30,
+      "investigation_id": 30,
+      "predicted_action": "increase_db_pool_size",
+      "scenario": "db_pool_exhaustion",
+      "seed": 9010,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 31,
+      "investigation_id": 31,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9001,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 32,
+      "investigation_id": 32,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9002,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 33,
+      "investigation_id": 33,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9003,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 34,
+      "investigation_id": 34,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9004,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 35,
+      "investigation_id": 35,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9005,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 36,
+      "investigation_id": 36,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9006,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 37,
+      "investigation_id": 37,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9007,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 38,
+      "investigation_id": 38,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9008,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 39,
+      "investigation_id": 39,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9009,
+      "top_1_correct": true,
+      "top_3_correct": true
+    },
+    {
+      "actionable_hypotheses": 1,
+      "approval_gate_intact": true,
+      "baseline_noisiest_service_action": null,
+      "baseline_noisiest_service_correct": false,
+      "evidence_count": 5,
+      "expected_action": "clear_payment_latency",
+      "grounded_hypotheses": 1,
+      "incident_id": 40,
+      "investigation_id": 40,
+      "predicted_action": "clear_payment_latency",
+      "scenario": "payment_latency",
+      "seed": 9010,
+      "top_1_correct": true,
+      "top_3_correct": true
+    }
+  ],
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010
+  ],
+  "summary": {
+    "approval_gate_intact": {
+      "ci95": [
+        0.886,
+        1.0
+      ],
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    },
+    "baselines": {
+      "majority_class": {
+        "ci95": [
+          0.192,
+          0.512
+        ],
+        "correct": 10,
+        "predicts": "clear_payment_latency",
+        "rate": 0.333,
+        "total": 30
+      },
+      "noisiest_service": {
+        "ci95": [
+          0.488,
+          0.808
+        ],
+        "correct": 20,
+        "rate": 0.667,
+        "total": 30
+      }
+    },
+    "by_scenario": {
+      "auth_config_failure": {
+        "cases": 10,
+        "top_1": {
+          "ci95": [
+            0.722,
+            1.0
+          ],
+          "correct": 10,
+          "rate": 1.0,
+          "total": 10
+        }
+      },
+      "db_pool_exhaustion": {
+        "cases": 10,
+        "top_1": {
+          "ci95": [
+            0.722,
+            1.0
+          ],
+          "correct": 10,
+          "rate": 1.0,
+          "total": 10
+        }
+      },
+      "payment_latency": {
+        "cases": 10,
+        "top_1": {
+          "ci95": [
+            0.722,
+            1.0
+          ],
+          "correct": 10,
+          "rate": 1.0,
+          "total": 10
+        }
+      }
+    },
+    "cases": 30,
+    "confusion_matrix": {
+      "clear_payment_latency": {
+        "clear_payment_latency": 10
+      },
+      "increase_db_pool_size": {
+        "increase_db_pool_size": 10
+      },
+      "restore_auth_config": {
+        "restore_auth_config": 10
+      }
+    },
+    "evidence_grounding": {
+      "ci95": [
+        0.886,
+        1.0
+      ],
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    },
+    "evidence_per_case": {
+      "max": 12,
+      "mean": 9.0,
+      "min": 5
+    },
+    "healthy_control": {
+      "cases": 10,
+      "false_positive_rate": 0.0,
+      "false_positives": 0
+    },
+    "top_1": {
+      "ci95": [
+        0.886,
+        1.0
+      ],
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    },
+    "top_3": {
+      "ci95": [
+        0.886,
+        1.0
+      ],
+      "correct": 30,
+      "rate": 1.0,
+      "total": 30
+    }
+  }
+}

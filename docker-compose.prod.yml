@@ -1,0 +1,130 @@
+# The pgvector extension is created by Alembic migration 0001, so the database
+# container needs no bind-mounted init scripts. Apply migrations once the database
+# is healthy (scripts/smoke_prod.sh shows the exact sequence):
+#   docker compose -f docker-compose.prod.yml run --rm -w /workspace/backend backend alembic upgrade head
+x-sim-hardening: &sim_hardening
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.prod
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      ENVIRONMENT: production
+      VALIDATION_SERVICE_URL: http://validation-runner:8100
+    ports: ["8000:8000"]
+    networks: [default, validation]
+    depends_on:
+      db: {condition: service_healthy}
+      validation-runner: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    restart: unless-stopped
+    ports: ["80:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  inventory-service:
+    <<: *sim_hardening
+    build: {context: ., dockerfile: simulator/Dockerfile}
+    environment: {SERVICE_NAME: inventory-service, PORT: "8003"}
+    healthcheck: &sim_health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  payment-service:
+    <<: *sim_hardening
+    build: {context: ., dockerfile: simulator/Dockerfile}
+    environment: {SERVICE_NAME: payment-service, PORT: "8002", SIM_DB_POOL_SIZE: "20", SIM_PAYMENT_EXTRA_LATENCY_MS: "0"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  order-service:
+    <<: *sim_hardening
+    build: {context: ., dockerfile: simulator/Dockerfile}
+    environment: {SERVICE_NAME: order-service, PORT: "8001", SIM_INVENTORY_SERVICE_URL: http://inventory-service:8003, SIM_PAYMENT_SERVICE_URL: http://payment-service:8002}
+    depends_on:
+      inventory-service: {condition: service_healthy}
+      payment-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  user-service:
+    <<: *sim_hardening
+    build: {context: ., dockerfile: simulator/Dockerfile}
+    environment: {SERVICE_NAME: user-service, PORT: "8000", SIM_ORDER_SERVICE_URL: http://order-service:8001}
+    depends_on:
+      order-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  validation-runner:
+    build: {context: ., dockerfile: simulator/Validation.Dockerfile}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp:rw,noexec,nosuid,size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    networks: [validation]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  pgdata:
+networks:
+  validation:
+    internal: true

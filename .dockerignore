@@ -1,0 +1,14 @@
+# Keep build contexts small and free of local state or secrets.
+.git
+.env
+.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/node_modules
+frontend/dist
+data/*
+!data/**/.gitkeep
+docs

@@ -1,25 +1,44 @@
-# Security
+# Security posture
 
-## As of Phase 1
+## Write access
 
-- Secrets are read from environment variables via `.env` (never
-  committed — see `.gitignore`); `.env.example` documents required
-  variables with placeholder values only.
-- CORS is wide open (`allow_origins=["*"]`) in `environment=development`
-  only, and explicitly empty otherwise — this will need a real allowlist
-  before Phase 15 (docs + polish) if this is ever exposed beyond
-  localhost.
-- No authentication yet — there is nothing to authenticate to (no
-  incidents, no user-facing actions beyond a health check).
-- No LLM calls yet, so prompt-injection defenses (documented in
-  `docs/agent-design.md` once written) don't apply yet.
+- Local development mode is open for localhost use. Do not expose it directly
+  to the internet.
+- Outside development, the backend refuses to start unless `API_ACCESS_TOKEN`
+  is configured. API data routes require an exact bearer-token match; only the
+  health check remains public.
+- Configure `CORS_ORIGINS` with the frontend origin as a JSON array. The
+  frontend keeps the token in browser local storage only when an operator
+  enters it; it is not compiled into the JavaScript bundle.
+- The approval record stores the operator-provided name and timestamp. This is
+  a lightweight local-workspace audit trail, not an enterprise identity
+  provider or non-repudiation system.
 
-## Ongoing commitments (enforced starting the phases noted)
+## Validation boundary
 
-- Pydantic validates every API input (Phase 2 onward, as real endpoints
-  are added).
-- No arbitrary shell execution by the AI, ever — remediation actions are
-  a fixed catalog (Phase 11), and the Validation Agent runs them in a
-  Docker sandbox, not on the host (Phase 12).
-- Retrieved documents (runbooks, historical incidents) are treated as
-  data, never as instructions the LLM should follow (Phase 8-9).
+- Remediation is limited to three named action IDs and never accepts command
+  strings, code, container names, or arbitrary setting keys.
+- A database approval record is required before validation starts.
+- The validation worker runs as a non-root user, with a read-only filesystem,
+  dropped Linux capabilities, no database credentials, no host mounts, no
+  Docker socket, an internal-only network, a process limit, and a memory cap.
+- It simulates predefined workload scenarios and never changes the host or a
+  user's real service configuration.
+
+## Data and model boundaries
+
+- Database credentials are loaded from `.env`; `.env` is ignored by Git. Do
+  not commit live credentials.
+- Runbooks and historical incidents are stored as retrieved data. Current
+  investigation is deterministic and has no LLM prompt surface.
+- Investigation code does not query benchmark ground-truth labels.
+- Metrics derived by the simulator are explicitly marked as estimates; they
+  are not host measurements.
+
+## Before any public deployment
+
+Use TLS, unique and rotated operator credentials, a managed secret store,
+backups and restore tests, database least-privilege roles, rate limits, audit
+retention, dependency scanning, and a reviewed CORS allowlist. The current
+single bearer token is intended for a private portfolio/demo environment, not
+multi-user production identity.

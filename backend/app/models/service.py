@@ -21,16 +21,16 @@ class Service(Base):
     name: Mapped[str] = mapped_column(String(100), unique=True, index=True)
     description: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
-    logs: Mapped[list["Log"]] = relationship(back_populates="service")  # noqa: F821
-    metrics: Mapped[list["Metric"]] = relationship(back_populates="service")  # noqa: F821
-    traces: Mapped[list["Trace"]] = relationship(back_populates="service")  # noqa: F821
-    deployments: Mapped[list["Deployment"]] = relationship(back_populates="service")  # noqa: F821
-    code_changes: Mapped[list["CodeChange"]] = relationship(back_populates="service")  # noqa: F821
-    incidents: Mapped[list["Incident"]] = relationship(back_populates="service")  # noqa: F821
-    historical_incidents: Mapped[list["HistoricalIncident"]] = relationship(  # noqa: F821
+    logs: Mapped[list["Log"]] = relationship(back_populates="service")
+    metrics: Mapped[list["Metric"]] = relationship(back_populates="service")
+    traces: Mapped[list["Trace"]] = relationship(back_populates="service")
+    deployments: Mapped[list["Deployment"]] = relationship(back_populates="service")
+    code_changes: Mapped[list["CodeChange"]] = relationship(back_populates="service")
+    incidents: Mapped[list["Incident"]] = relationship(back_populates="service")
+    historical_incidents: Mapped[list["HistoricalIncident"]] = relationship(
         back_populates="service"
     )
-    runbooks: Mapped[list["Runbook"]] = relationship(back_populates="service")  # noqa: F821
+    runbooks: Mapped[list["Runbook"]] = relationship(back_populates="service")
 
     def __repr__(self) -> str:
         return f"<Service id={self.id} name={self.name!r}>"

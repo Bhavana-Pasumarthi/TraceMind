@@ -9,11 +9,11 @@ look at" as part of the explainability story.
 
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, Enum, ForeignKey
+from sqlalchemy import JSON, DateTime, Enum, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.enums import InvestigationStatus
+from app.models.enums import InvestigationStatus, enum_values
 
 
 class Investigation(Base):
@@ -24,10 +24,12 @@ class Investigation(Base):
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     status: Mapped[InvestigationStatus] = mapped_column(
-        Enum(InvestigationStatus, name="investigation_status"),
+        Enum(InvestigationStatus, name="investigation_status", values_callable=enum_values),
         default=InvestigationStatus.PENDING,
     )
     plan_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Client-supplied Idempotency-Key; unique per incident (partial unique index).
+    idempotency_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     incident: Mapped["Incident"] = relationship(back_populates="investigations")
     evidence_items: Mapped[list["Evidence"]] = relationship(back_populates="investigation")

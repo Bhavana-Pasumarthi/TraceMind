@@ -31,7 +31,7 @@ class Log(Base):
     request_id: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
 
-    service: Mapped["Service"] = relationship(back_populates="logs")  # noqa: F821
+    service: Mapped["Service"] = relationship(back_populates="logs")
 
     def __repr__(self) -> str:
         return f"<Log id={self.id} service_id={self.service_id} level={self.level}>"

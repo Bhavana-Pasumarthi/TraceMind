@@ -7,11 +7,13 @@ code_changes — file-level change metadata, usually tied to a deployment.
 created together for a given scenario.
 """
 
+import enum
+
 from sqlalchemy import Enum, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-import enum
+from app.models.enums import enum_values
 
 
 class ChangeType(str, enum.Enum):
@@ -32,10 +34,12 @@ class CodeChange(Base):
         ForeignKey("deployments.id"), nullable=True
     )
     changed_file: Mapped[str] = mapped_column(String(500))
-    change_type: Mapped[ChangeType] = mapped_column(Enum(ChangeType, name="change_type"))
+    change_type: Mapped[ChangeType] = mapped_column(
+        Enum(ChangeType, name="change_type", values_callable=enum_values)
+    )
     change_summary: Mapped[str] = mapped_column(String(1000))
 
-    service: Mapped["Service"] = relationship(back_populates="code_changes")  # noqa: F821
+    service: Mapped["Service"] = relationship(back_populates="code_changes")
     deployment: Mapped["Deployment | None"] = relationship(back_populates="code_changes")
 
     def __repr__(self) -> str:

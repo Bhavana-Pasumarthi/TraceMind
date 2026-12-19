@@ -1,0 +1,8 @@
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "."
+files = ["app"]
+ignore_missing_imports = true
+disable_error_code = ["name-defined", "import-untyped"]
+check_untyped_defs = true
+follow_imports = "skip"

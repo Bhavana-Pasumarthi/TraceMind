@@ -31,7 +31,7 @@ class Metric(Base):
     db_connections: Mapped[int] = mapped_column(Integer)
     queue_length: Mapped[int] = mapped_column(Integer)
 
-    service: Mapped["Service"] = relationship(back_populates="metrics")  # noqa: F821
+    service: Mapped["Service"] = relationship(back_populates="metrics")
 
     def __repr__(self) -> str:
         return f"<Metric id={self.id} service_id={self.service_id} timestamp={self.timestamp}>"

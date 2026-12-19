@@ -12,8 +12,8 @@ if you add/change any model afterward, prefer `alembic revision
 --autogenerate` for all migrations from that point on — this one is the
 exception because of the sandbox constraint, not the intended workflow.
 """
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from pgvector.sqlalchemy import Vector
 
 revision = "0001_initial_schema"
