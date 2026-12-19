@@ -84,4 +84,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: ./scripts/smoke_prod.sh
+      - run: bash ./scripts/smoke_prod.sh
