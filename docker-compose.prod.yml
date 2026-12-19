@@ -111,7 +111,7 @@ services:
     build: {context: ., dockerfile: simulator/Validation.Dockerfile}
     restart: unless-stopped
     read_only: true
-    tmpfs: [/tmp:rw,noexec,nosuid,size=64m]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     pids_limit: 64
